@@ -1,0 +1,51 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package alunniclassesql;
+import java.sql.*;
+/**
+ *
+ * @author mirica.daniel
+ */
+public class DBManager {
+    String url = "jdbc:sqlite:scuola.db";
+    void viewStudentsXClass(String className) {
+        
+
+        try (Connection conn = DriverManager.getConnection(url);
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("SELECT * FROM alunni")) {
+
+            while (rs.next()) {
+                if(rs.getString("id_classe").equals(className))
+                System.out.println(
+                    rs.getString("id_alunno") + " - " +
+                    rs.getString("nome") + " "+
+                    rs.getString("cognonome")
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+   void viewClasses(){
+        
+
+        try (Connection conn = DriverManager.getConnection(url);
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("SELECT * FROM classi")) {
+
+            while (rs.next()) {
+                System.out.println(
+                    rs.getString("id_classe") + " - " +
+                    rs.getString("indirizzo")
+                );
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
