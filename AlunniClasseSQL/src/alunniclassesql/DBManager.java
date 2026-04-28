@@ -16,13 +16,13 @@ public class DBManager {
         try (Connection conn = DriverManager.getConnection(url);
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery("SELECT * FROM alunni")) {
-
+            System.out.println(className);
             while (rs.next()) {
                 if(rs.getString("id_classe").equals(className))
                 System.out.println(
                     rs.getString("id_alunno") + " - " +
                     rs.getString("nome") + " "+
-                    rs.getString("cognonome")
+                    rs.getString("cognome")
                 );
             }
 
@@ -48,4 +48,24 @@ public class DBManager {
             e.printStackTrace();
         }
     }
+   void viewNonPaidPartecipants(){
+       
+        try (Connection conn = DriverManager.getConnection(url);
+             Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery("SELECT * FROM partecipanti")) {
+
+            while (rs.next()) {
+                if(rs.getString("pagato").equals("0")){
+                 System.out.println(
+                    rs.getString("id_alunno") + " - " +
+                    rs.getString("id_gita")
+                );   
+                }
+                
+            }
+       
+       } catch (Exception e) {
+            e.printStackTrace();
+        }
+   }
 }

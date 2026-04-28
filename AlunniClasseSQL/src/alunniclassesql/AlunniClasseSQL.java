@@ -16,7 +16,9 @@ public class AlunniClasseSQL {
     public static void main(String[] args) {
 //        TestQuery.prova();
         DBManager m = new DBManager();
-        m.viewStudentsXClass(3C);
+        m.viewStudentsXClass("3C");
+        m.viewClasses();
+        m.viewNonPaidPartecipants();
     }
     
 }
