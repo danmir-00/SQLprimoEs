@@ -51,6 +51,11 @@ public class DBManager {
    void viewNonPaidPartecipants(){
        
         try (Connection conn = DriverManager.getConnection(url);
+                String query = """
+                SELECT users.name, orders.total
+                FROM users
+                 INNER JOIN orders ON users.id = orders.user_id
+                 """;
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery("SELECT * FROM partecipanti")) {
 
