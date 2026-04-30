@@ -18,7 +18,7 @@ public class AlunniClasseSQL {
         DBManager m = new DBManager();
         m.viewStudentsXClass("3C");
         m.viewClasses();
-        m.viewNonPaidPartecipants();
+//        m.viewNonPaidPartecipants();
     }
     
 }

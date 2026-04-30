@@ -48,29 +48,48 @@ public class DBManager {
             e.printStackTrace();
         }
     }
-   void viewNonPaidPartecipants(){
-       
-        try (Connection conn = DriverManager.getConnection(url);
-                String query = """
-                SELECT users.name, orders.total
-                FROM users
-                 INNER JOIN orders ON users.id = orders.user_id
-                 """;
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery("SELECT * FROM partecipanti")) {
+//   void viewNonPaidPartecipants(){
+//       
+//        try (Connection conn = DriverManager.getConnection(url);
+//                String query = """
+//                SELECT users.name, orders.total
+//                FROM users
+//                 INNER JOIN orders ON users.id = orders.user_id
+//                 """;
+//             Statement st = conn.createStatement();
+//             ResultSet rs = st.executeQuery("SELECT * FROM partecipanti")) {
+//
+//            while (rs.next()) {
+//                if(rs.getString("pagato").equals("0")){
+//                 System.out.println(
+//                    rs.getString("id_alunno") + " - " +
+//                    rs.getString("id_gita")
+//                );   
+//                }
+//                
+//            }
+//       
+//       } catch (Exception e) {
+//            e.printStackTrace();
+//        }
+//   }
+   
+   void addStudenteClasse(String classe, String nome, String cognome){
+       String query = """
+    INSERT INTO alunni (nome, cognome, id_classe)
+    VALUES (?, ?, ?)
+""";
+           try (Connection conn = DriverManager.getConnection(url);
+             
+              PreparedStatement ps = conn.prepareStatement(query)) {
+               ps.setString(1, nome);
+               ps.setString(2, cognome);
+               ps.setString(3,cognome);
+               
+               ps.executeUpdate();
 
-            while (rs.next()) {
-                if(rs.getString("pagato").equals("0")){
-                 System.out.println(
-                    rs.getString("id_alunno") + " - " +
-                    rs.getString("id_gita")
-                );   
-                }
-                
-            }
-       
-       } catch (Exception e) {
+        } catch (Exception e) {
             e.printStackTrace();
-        }
+        }      
    }
 }
